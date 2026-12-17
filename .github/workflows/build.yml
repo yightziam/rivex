@@ -22,11 +22,14 @@ jobs:
       - name: Install Capacitor assets
         run: npm install @capacitor/assets
 
+      - name: Add iOS platform
+        run: npx cap add ios
+
       - name: Generate icons
         run: npx capacitor-assets generate --ios --iconBackgroundColor "#ffffff"
 
-      - name: Add iOS platform
-        run: npx cap add ios
+      - name: Sync iOS
+        run: npx cap sync ios
 
       - name: Sync iOS
         run: npx cap sync ios
